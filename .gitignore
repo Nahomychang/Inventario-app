@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+build/
+
+# Variables de entorno (no subir credenciales reales)
+.env
+backend/.env
+frontend/.env
+
+# Logs
+npm-debug.log*
+*.log
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Docker
+postgres_data/

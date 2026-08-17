@@ -1,0 +1,186 @@
+openapi: 3.0.0
+info:
+  title: Inventario de Equipos
+  version: 1.0.0
+  description: |
+    Sistema para la gestión del inventario de equipos de laboratorio 
+    (laptops, monitores, teclados, impresoras, etc.).
+  contact:
+    name: Inventario de Soporte Técnico
+servers:
+  - url: http://localhost:3000/api
+    description: Servidor de Desarrollo local
+
+tags:
+  - name: Equipos
+    description: Equipos del inventario
+
+paths:
+  /equipments:
+    get:
+      tags: [Equipos]
+      summary: Listar todos los equipos
+      description: Retorna una lista con todos los equipos registrados en el inventario.
+      responses:
+        '200':
+          description: Lista obtenida exitosamente.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Equipment'
+    post:
+      tags: [Equipos]
+      summary: Registrar un nuevo equipo
+      description: Crea un equipo nuevo en el sistema generando sus atributos correspondientes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EquipmentInput'
+      responses:
+        '201':
+          description: Equipo creado exitosamente.
+
+  /equipments/{id}:
+    get:
+      tags: [Equipos]
+      summary: Obtener un equipo por ID
+      description: Retorna un único equipo buscando por su identificador único.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: ID único del equipo
+      responses:
+        '200':
+          description: Equipo encontrado exitosamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Equipment'
+        '404':
+          description: Equipo no encontrado.
+
+    put:
+      tags: [Equipos]
+      summary: Actualizar un equipo existente
+      description: Modifica los datos de un equipo ya registrado.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: ID único del equipo a actualizar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EquipmentInput'
+      responses:
+        '200':
+          description: Equipo actualizado exitosamente.
+        '404':
+          description: Equipo no encontrado.
+
+    delete:
+      tags: [Equipos]
+      summary: Eliminar un equipo del inventario
+      description: Borra un equipo del sistema utilizando su ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: ID único del equipo a eliminar
+      responses:
+        '200':
+          description: Equipo eliminado exitosamente.
+        '404':
+          description: Equipo no encontrado.
+
+components:
+  schemas:
+    Equipment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
+        codigo:
+          type: string
+          example: "EQ-01"
+        nombre:
+          type: string
+          example: "Laptop Dell Latitude 5420"
+        marca:
+          type: string
+          example: "Dell"
+        tipo:
+          type: string
+          enum: [Laptop, Desktop, Monitor, Teclado, Mouse, Impresora, Proyector, Otro]
+          example: "Laptop"
+        numeroSerie:
+          type: string
+          example: "SN-2024-00126"
+        estado:
+          type: string
+          enum: [Operativo, En Mantenimiento, Fuera de Servicio, Dado de Baja]
+          example: "Operativo"
+        ubicacion:
+          type: string
+          example: "Laboratorio 4"
+        fechaAdquisicion:
+          type: string
+          format: date
+          example: "2024-03-16"
+        observaciones:
+          type: string
+          example: "Equipo asignado a cómputo"
+
+    EquipmentInput:
+      type: object
+      required:
+        - nombre
+        - marca
+        - tipo
+        - numeroSerie
+      properties:
+        nombre:
+          type: string
+          example: "Laptop Dell Latitude 5420"
+        marca:
+          type: string
+          example: "Dell"
+        tipo:
+          type: string
+          enum: [Laptop, Desktop, Monitor, Teclado, Mouse, Impresora, Proyector, Otro]
+          example: "Laptop"
+        numeroSerie:
+          type: string
+          example: "SN-2024-00126"
+        estado:
+          type: string
+          enum: [Operativo, En Mantenimiento, Fuera de Servicio, Dado de Baja]
+          default: "Operativo"
+        ubicacion:
+          type: string
+          example: "Laboratorio 4"
+        fechaAdquisicion:
+          type: string
+          format: date
+          example: "2024-03-16"
+        observaciones:
+          type: string
+          example: "Equipo asignado a cómputo"
